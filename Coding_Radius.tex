@@ -1,0 +1,294 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.08in,textheight=8.62in,centering]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{20,61,101}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\hypersetup{pdftitle={One-sided windows and the coding radius of a one-dependent process},pdfauthor={Zhouding Liu}}
+\title[One-sided windows and the coding radius]{One-sided windows and the coding radius of a one-dependent process}
+\author{Zhouding Liu}
+\address{Independent researcher}
+\date{December 27, 2026}
+\subjclass[2020]{Primary 60G10, 37A35. Secondary 60G07, 60E15}
+\keywords{Finite dependence, finitary factor, coding radius, one-sided coding,
+block factor, CHSH inequality, stationary process}
+\begin{document}
+\begin{abstract}
+We construct a stationary one-dependent process with uniform
+marginals on the unit interval that cannot be read from independent
+inputs using finite windows extending only to the right. The rules
+and window lengths may depend on the site. Even a finite random
+stopping time at each site does not suffice. This answers Question~26
+of de Valk for real-valued processes. In any two-sided finitary
+coding, every interval of $4r+4$ sites almost surely contains a
+site of coding radius greater than $r$, for all sufficiently large
+$r$. A construction using independent priorities gives the matching
+order $1/r$ for the tail. Any prescribed finite number of distinct
+coordinates can be made independent.
+\end{abstract}
+\maketitle
+
+\section{Windows and radii}
+
+A process on $\Z$ is one-dependent if sets of sites at distance
+at least two carry independent observations. De Valk
+\cite[Question~26, p.~23]{V} asked whether an $m$-dependent
+process always has a representation
+\begin{equation}\label{eq:right}
+                  X_i=f_i(U_i,\ldots,U_{i+K_i})
+\end{equation}
+with iid inputs and finite integers $K_i$ allowed to vary with
+$i$. This condition differs from being a finitary factor of iid
+in two respects. The window extends only to the right, and the
+length in \eqref{eq:right} is fixed at each site. For comparison,
+Spinka \cite[Section~1.2]{S} gives a two-sided finitary coding
+with radius tail at most $8/r$ for one-dependent processes on the
+line in his countable output setting.
+
+We work with standard Borel spaces. In a two-sided finitary coding
+the output at $i$ is determined by the inputs in $[i-R_i,i+R_i]$
+for an almost surely finite radius $R_i$. We use only that for
+each $r$ there is a measurable function of the inputs in
+$[i-r,i+r]$ agreeing with the entire symbol on $\{R_i\le r\}$.
+A one-sided finitary coding uses $[i,i+r]$ instead, and the
+output is measurable in the inputs from $i$ onwards. In
+particular these definitions cover algorithms which stop after
+inspecting a finite window.
+
+\begin{theorem}\label{th:main}
+For every integer $k\ge2$ there is a stationary one-dependent
+process $X$ on $[0,1]$ with full support and independent uniform
+values at every $k$ distinct sites such that the following hold.
+\begin{enumerate}
+\item No one-sided finitary coding from independent inputs exists,
+even with different rules at each site. This holds in either
+direction.
+\item In any two-sided finitary coding from independent inputs,
+almost surely for all $i\in\Z$ and all integers $r\ge k$,
+\[
+                    \max_{i\le j\le i+4r+3} R_j>r .
+\]
+Thus a stationary coding has $\PP(R_0>r)\ge1/(4r+4)$.
+\item There is a shift-equivariant two-sided finitary coding from
+iid inputs with $\PP(R_0>r)\le2/(r+1)$ for $r\ge1$.
+\end{enumerate}
+\end{theorem}
+
+Here equality of symbols means equality as real numbers. The
+negative result uses an uncountable alphabet. For each fixed
+radius a related finite-alphabet statement is given at the end.
+
+\section{An interval of bits}
+
+For every integer interval $[a,b]$ of span $n=b-a\ge k+2$ take
+countably many independent copies of the following experiment.
+All experiments for distinct intervals are independent. Put
+independent fair bits $A,D$ at the endpoints. Conditional on
+them choose the $n-1$ interior bits uniformly subject to
+\begin{equation}\label{eq:test}
+      \bigoplus_{a<j<b} Z_j=AD\oplus E,\qquad
+                      \PP(E=1)=1/16 ,
+\end{equation}
+where $\oplus$ denotes addition modulo two and $E$ is independent
+of the endpoints. At each site list all the bits there in a fixed
+order of span, offset and copy number, using a single enumeration
+of the triples at every site. Read the list as the binary digits
+of $X_i$. Each list consists of independent fair bits, so binary
+ambiguities have probability zero. For arbitrary real arguments
+below use a fixed measurable choice of digits.
+
+The law is stationary. Every pattern of finitely many digits has
+positive probability since both parities have positive probability.
+This gives full support. Omitting even one interior site of an
+experiment leaves the observed bits independent and fair, by
+summing over the omitted bit. Any $k$ sites omit such a site.
+If two sets at distance at least two both meet an interval, they
+miss an interior site between them. Thus every experiment
+contributes independent observations to the two sets, proving
+one-dependence by taking products.
+
+\section{A four-variable obstruction}
+
+Split the interior of an interval into a nonempty initial and a
+nonempty final part. Let $B,C$ denote the parities of the two
+parts. Retain the whole sequences of bits $A,B,C,D$ indexed by
+the copy number $s$. Almost surely
+\begin{equation}\label{eq:score}
+  \lim_{l\to\infty}\frac1l\sum_{s=1}^l
+                  \ind\{B_s\oplus C_s=A_sD_s\}=15/16 .
+\end{equation}
+The two endpoint sequences each have fair product law. We show
+that this law of four sequences is singular to every law of the
+form
+\begin{equation}\label{eq:path}
+       A=f(L),\qquad B=g(L,M),\qquad
+       C=h(M,N),\qquad D=j(N)
+\end{equation}
+for independent random elements $L,M,N$.
+
+\begin{lemma}\label{lem:sing}
+A law satisfying \eqref{eq:score} with fair product marginals
+at the endpoints is mutually singular to every law
+\eqref{eq:path}.
+\end{lemma}
+\begin{proof}
+For a single copy in \eqref{eq:path}, let $a_s,d_s$ be the smaller
+of the two atom probabilities of $A_s,D_s$, respectively. Then
+\begin{equation}\label{eq:CHSH}
+                \PP(B_s\oplus C_s=A_sD_s)\le1-a_s d_s .
+\end{equation}
+This is the elementary classical CHSH bound \cite{CHSH}. Condition
+on $M$. Given the endpoint bits, the two answers are independent
+with each distribution depending only on its own endpoint bit and
+$M$. One may therefore sample a table of answers for both values
+on each side before drawing the endpoint bits. No two such tables
+satisfy all four equations, as adding them modulo two gives
+$0=1$. Each input pair has probability at least $a_s d_s$.
+
+First suppose the two endpoint laws in \eqref{eq:path} are
+absolutely continuous with respect to the fair product law. Then
+$a_s,d_s\to1/2$. Indeed each density can be approximated in
+$L^1$ by a function of finitely many bits, independent under fair
+product measure of each sufficiently late bit. The same argument
+applies on conditioning the independent inputs on an arbitrary
+rectangle of positive probability. Independence of the three
+inputs persists and the new endpoint laws are still absolutely
+continuous.
+
+Let $W_l$ be the average in \eqref{eq:score}. By \eqref{eq:CHSH},
+for every such rectangle $F$,
+\[
+         \limsup_l \E[\ind_F W_l]\le(3/4)\PP(F).
+\]
+The estimate extends first to finite disjoint unions and then
+to every event of the three inputs by approximation in probability,
+since $0\le W_l\le1$. Taking $F$ to be the event in
+\eqref{eq:score} shows that this event has probability zero.
+
+In general remove fair-product null sets supporting the singular
+parts of the two endpoint laws in \eqref{eq:path}. Restricting
+both endpoints to their complements is itself a rectangle in the
+three inputs. If it has positive probability, conditioning there
+reduces to the preceding case. Thus the event in \eqref{eq:score}
+with those endpoint null sets removed has probability one under
+the proposed target and zero under \eqref{eq:path}.
+\end{proof}
+
+\section{Consequences for finite windows}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}, parts (1) and (2)]
+Suppose first there is a coding from the right. Choose $h\ge1$
+so that $X_0$ can be read from $U_0,\ldots,U_h$ with probability
+of error below $1/4$. For the finitely many sites $1,\ldots,h$
+choose $n\ge\max(h+2,k+2)$ large enough to read their symbols
+from $U_1,\ldots,U_{n-1}$ with total probability of any error
+below $1/4$. Use the exact symbols at $h+1,\ldots,n$.
+Extract the experiments on $[0,n]$, splitting the interior just
+after $h$. The resulting four sequences have form \eqref{eq:path}
+with independent inputs on $[0,h]$, $[h+1,n-1]$ and $[n,\infty)$.
+With positive probability all four sequences coincide with the
+target. This contradicts Lemma~\ref{lem:sing}, since two singular
+laws cannot agree with positive probability in any coupling.
+The construction with reflected intervals gives the same argument
+for reading from the left.
+
+Next take $n=4r+3$ with $r\ge k$, and at sites $0,\ldots,n$
+use the functions of the radius $r$ windows. Split the interior
+after $2r+1$. The applicable three input regions are
+\[
+           [-r,r],\qquad [r+1,3r+1],\qquad [3r+2,5r+3].
+\]
+The last site in the initial interior part reads at most through
+$3r+1$. The first site in the final part reads no earlier than
+$r+2$. The endpoint windows meet only the corresponding outer
+regions, so \eqref{eq:path} holds again. The probability that
+all approximations are correct is zero. Translation of the
+argument and countability give the assertion simultaneously
+on all intervals. The stationary tail bound follows by a union
+bound.
+\end{proof}
+
+\section{The matching upper bound}
+
+We give the upper bound for any stationary one-dependent process
+with standard Borel values, using the same kind of conditional
+sampling as in \cite{S}. Give every site an independent uniform
+priority and an independent uniform random number for sampling.
+For a finite interval draw the value at its site of least priority
+last. Recursively sample the two remaining intervals separately.
+They are at distance two, so their laws are independent. Use the
+reserved random number to draw the missing value conditionally
+on the two pieces. For each pair of lengths use a fixed measurable
+sampler for a regular conditional distribution. An embedding into
+the unit interval and conditional quantiles suffice. Induction
+shows that for every fixed ordering of the priorities the output
+has the prescribed interval law.
+
+For a site $i$ locate the nearest strictly smaller priority on
+each side. These sites exist almost surely. Use the value at $i$
+in the recursive sample on the open interval between them.
+In any larger finite interval containing the two smaller
+priorities the same value is obtained. Indeed before the
+recursion can choose $i$, it must separate it from both smaller
+priorities. Neither separating site can be bypassed by a split
+strictly between it and $i$, since that split would have higher
+priority value than $i$. The recursive subproblem rooted at $i$
+is therefore exactly the open interval just specified.
+
+For a fixed finite set the resulting outputs agree with those
+in all sufficiently large deterministic boxes, almost surely.
+This proves the required joint laws by passage to the limit.
+The rule commutes with shifts. The probability that the first
+$r$ neighbors on a specified side all have larger priority than
+$i$ is $1/(r+1)$. A union bound gives part (3) of the theorem.
+
+\subsection{A finite alphabet at a prescribed scale}
+Fix $r\ge1$ and take just one experiment per interval of span
+$n=4r+3$, with no other spans. The resulting one-dependent
+process has $2^{n+1}$ possible symbols. Suppose its symbols are
+coupled to radius $r$ functions of independent inputs with
+mismatch probability at most $\delta$ per site. The same split
+as above gives endpoint probabilities at least $1/2-\delta$
+for each bit in the approximating process. For $\delta<1/2$,
+\eqref{eq:CHSH} gives
+\[
+       15/16\le1-(1/2-\delta)^2+(n+1)\delta,
+       \qquad \delta\ge\frac{3}{16(n+2)}.
+\]
+The lower bound also holds for larger $\delta$. Thus over all
+finite alphabets there can be no uniform improvement to $o(1/r)$.
+The alphabet here grows with the tested radius. We do not infer
+an infinite mean lower bound for a single finite alphabet example.
+
+\begin{thebibliography}{9}
+\bibitem{CHSH}
+J. F. Clauser, M. A. Horne, A. Shimony and R. A. Holt (1969).
+\href{https://doi.org/10.1103/PhysRevLett.23.880}{Proposed experiment
+to test local hidden-variable theories}. \emph{Phys. Rev. Lett.}
+\textbf{23}, 880--884.
+\bibitem{S}
+Y. Spinka (2020).
+\href{https://doi.org/10.1214/19-AOP1417}{Finitely dependent processes
+are finitary}. \emph{Ann. Probab.} \textbf{48}, 2088--2117.
+\bibitem{V}
+V. de Valk (1994).
+\href{https://ir.cwi.nl/pub/13206/13206D.pdf}{One-dependent processes:
+two-block-factors and non-two-block-factors}. CWI Tracts, Amsterdam.
+\end{thebibliography}
+\end{document}
