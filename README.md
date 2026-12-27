@@ -4,7 +4,7 @@
 
 [Paper](Coding_Radius.pdf) · [LaTeX source](Coding_Radius.tex) · [Finite checks](check_radius.py)
 
-AI-assisted research preprint. It has not undergone independent peer review.
+This preprint has not undergone independent peer review.
 
 ## De Valk’s Question 26
 
